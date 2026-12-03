@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonic Fangames Master Directory - Video Game Palace Archive</title>
+  <style>
+    body {
+      margin: 0;
+      background-color: #000090;
+      color: white;
+      font-family: Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Background texture */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.85)),
+        url("./images/mobius-background.png");
+      background-size: cover;
+      background-position: center;
+      z-index: -2;
+    }
+
+    /* CRT scanlines */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.02),
+          rgba(255,255,255,0.02) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(to bottom, #0066d6, #00007d);
+      border-bottom: 4px solid #ffd000;
+      padding: 24px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 42px;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: #ffd000;
+      font-size: 15px;
+    }
+
+    /* Main Container */
+    .main-container {
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Back Link */
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #ffd000;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Search & Filter Bar */
+    .control-panel {
+      background: rgba(15,20,28,0.92);
+      border: 2px solid #24425c;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 35px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: #121a24;
+      border: 1px solid #24425c;
+      border-radius: 8px;
+      color: white;
+      font-family: Verdana, sans-serif;
+      font-size: 15px;
+      box-sizing: border-box;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #ffd000;
+      box-shadow: 0 0 10px rgba(255,208,0,0.2);
+    }
+
+    /* Master List Box */
+    .directory-box {
+      background: rgba(18,26,36,0.94);
+      border: 2px solid #24425c;
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    .directory-box h2 {
+      margin-top: 0;
+      color: #ffd000;
+      font-size: 26px;
+      border-bottom: 2px solid #24425c;
+      padding-bottom: 12px;
+      margin-bottom: 25px;
+    }
+
+    /* Multi-Column Master List */
+    .fangame-list {
+      list-style-type: square;
+      column-count: 3;
+      column-gap: 35px;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .fangame-list li {
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.4;
+      break-inside: avoid;
+    }
+
+    .fangame-list li a {
+      color: #dddddd;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .fangame-list li a:hover {
+      color: #ffd000;
+      text-decoration: underline;
+    }
+
+    .fangame-list li.hidden {
+      display: none;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .fangame-list {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .fangame-list {
+        column-count: 1;
+      }
+      .main-container {
+        padding: 20px;
+      }
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      border-top: 1px solid #1f2f42;
+      padding-top: 20px;
+      color: #666;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Secret Vocaloid Fan Portal Easter Egg (Sega x Miku connection) */
+    .vocaloid-secret-note {
+      position: fixed;
+      bottom: 10px;
+      right: 14px;
+      color: #222;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.2s;
+    }
+
+    .vocaloid-secret-note:hover {
+      color: #39c5bb; /* Hatsune Miku turquoise teal highlight */
+      text-shadow: 0 0 8px rgba(57,197,187,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🎮 Sonic Fangames Master Directory</h1>
+    <p>A division of Lucoshi's Video Game Palace Archive Network</p>
+  </header>
+
+  <main class="main-container">
+
+    <a href="mobius.html" class="back-link">&larr; Back to Mobius Archive Hub</a>
+
+    <!-- Live Search Filter -->
+    <div class="control-panel">
+      <input type="text" id="fangameSearch" class="search-input" placeholder="Search master directory (e.g. Utopia, P-06, 3 A.I.R.)..." onkeyup="filterDirectory()">
+    </div>
+
+    <!-- Unified Directory Box -->
+    <section class="directory-box">
+      <h2>Complete Community Index</h2>
+      <ul id="masterFangameList" class="fangame-list">
+        <li><a href="games/sonic-triple-trouble-16bit.html">Sonic Triple Trouble 16-Bit</a></li>
+        <li><a href="games/sonic-classic.html">Sonic Classic</a></li>
+        <li><a href="games/sonic-classic-2.html">Sonic Classic 2</a></li>
+        <li><a href="games/sonic-fgx-ultimate.html">Sonic FGX Ultimate</a></li>
+        <li><a href="games/sonic-usb-online.html">Sonic USB Online</a></li>
+        <li><a href="games/sonic-dimensions.html">Sonic Dimensions</a></li>
+        <li><a href="games/sonic-3d-in-2d.html">Sonic 3D Blast in 2D</a></li>
+        <li><a href="games/sonic-battle-rematch.html">Sonic Battle Rematch</a></li>
+        <li><a href="games/sonic-colors-demastered.html">Sonic Colors Demastered</a></li>
+        <li><a href="games/sonic-fighters-blitz.html">Sonic The Fighters BLITZ</a></li>
+        <li><a href="games/sonic-xg.html">Sonic XG</a></li>
+        <li><a href="games/sonic-before-sequel.html">Sonic Before the Sequel</a></li>
+        <li><a href="games/sonic-after-sequel.html">Sonic After the Sequel</a></li>
+        <li><a href="games/sonic-chrono-adventure.html">Sonic Chrono Adventure</a></li>
+        <li><a href="games/sonic-time-twisted.html">Sonic Time Twisted</a></li>
+        <li><a href="games/sonic-fallen-star.html">Sonic Fallen Star</a></li>
+        <li><a href="games/sonic-color-curse.html">Sonic Color Curse</a></li>
+        <li><a href="games/ashura-dark-reign.html">Ashura Dark Reign</a></li>
+        <li><a href="games/badnik-quarrel.html">Dr. Robotnik's Badnik Quarrel</a></li>
+        <li><a href="games/bigs-big-world.html">Big's Big World</a></li>
+        <li><a href="games/chao-resort-island.html">Chao Resort Island</a></li>
+        <li><a href="games/chaos-dynasty.html">Chaos Dynasty</a></li>
+        <li><a href="games/eggman-hates-furries.html">Eggman Hates Furries</a></li>
+        <li><a href="games/green-hill-paradise.html">Green Hill Paradise</a></li>
+        <li><a href="games/knuckles-halloween-tale.html">Knuckles Halloween Tale</a></li>
+        <li><a href="games/petit-sonic.html">Petit Sonic (Petit Hedgehog)</a></li>
+        <li><a href="games/project-hero.html">Project Hero</a></li>
+        <li><a href="games/project-rascal.html">Project Rascal</a></li>
+        <li><a href="games/project-survival.html">Project Survival</a></li>
+        <li><a href="games/mean-bean-tetris.html">Robotnik's Mean Bean Tetris</a></li>
+        <li><a href="games/project-32x">Project 32X</a></li>
+        <li><a href="games/team-sonic-fighters.html">Team Sonic Fighters</a></li>
+        <li><a href="games/bumper-engine.html">The Bumper Engine</a></li>
+        <li><a href="games/virtua-sonic.html">Virtua Sonic</a></li>
+        <li><a href="games/sonic-1-forever.html">Sonic 1 Forever</a></li>
+        <li><a href="games/sonic-1-psx.html">Sonic 1 on PSX</a></li>
+        <li><a href="games/sonic-2-absolute.html">Sonic 2 Absolute</a></li>
+        <li><a href="games/sonic-2-hd.html">Sonic 2 HD</a></li>
+        <li><a href="games/sonic-2-5.html">Sonic 2.5</a></li>
+        <li><a href="games/sonic-3-air.html">Sonic 3 Angel Island Revisited</a></li>
+        <li><a href="games/sonic-3d-in-3d.html">Sonic 3D Blast in 3D</a></li>
+        <li><a href="games/sonic-4-reimagined.html">Sonic 4 Re-imagined</a></li>
+        <li><a href="games/sonic-95.html">Sonic 95: Scrambled Eggs</a></li>
+        <li><a href="games/sonic-action.html">Sonic Action</a></li>
+        <li><a href="games/sonic-adventure-emerald.html">Sonic Adventure Emerald</a></li>
+        <li><a href="games/sonic-advance-x.html">Sonic Advance X</a></li>
+
+        <li><a href="games/sonic-aural.html">Sonic Aural</a></li>
+        <li><a href="games/sonic-axiom.html">Sonic Axiom</a></li>
+        <li><a href="games/sonic-battle-hd.html">Sonic Battle HD</a></li>
+
+        <li><a href="games/sonic-blast-next.html">Sonic Blast Next</a></li>
+        <li><a href="games/sonic-blasters.html">Sonic Blasters</a></li>
+        <li><a href="games/sonic-blasting-adventure.html">Sonic Blasting Adventure</a></li>
+        <li><a href="games/sonic-calamity.html">Sonic Calamity</a></li>
+        <li><a href="games/sonic-cdx.html">Sonic CDX</a></li>
+        <li><a href="games/sonic-chaos-remake.html">Sonic Chaos</a></li>
+
+        <li><a href="games/sonic-3-chronicles.html">Sonic 3 Chronicles</a></li>
+        <li><a href="games/sonic-chronicles-reimagined.html">Sonic Chronicles Reimagined</a></li>
+
+        <li><a href="games/sonic-drift-16bit.html">Sonic Drift 16-Bit</a></li>
+        <li><a href="games/sonic-dvd.html">Sonic DVD</a></li>
+        <li><a href="games/sonic-emerald-ties.html">Sonic Emerald Ties</a></li>
+        <li><a href="games/sonic-encore.html">Sonic Encore</a></li>
+        <li><a href="games/sonic-essence.html">Sonic Essence</a></li>
+        <li><a href="games/sonic-eternal.html">Sonic Eternal</a></li>
+
+        <li><a href="games/sonic-fan-remix.html">Sonic Fan Remix</a></li>
+        <li><a href="games/sonic-flow-2.html">Sonic Flow 2</a></li>
+        <li><a href="games/sonic-forces-2d.html">Sonic Forces 2D</a></li>
+        <li><a href="games/sonic-forces-overclocked.html">Sonic Forces Overclocked</a></li>
+        <li><a href="games/sonic-freedom.html">Sonic Freedom</a></li>
+        <li><a href="games/sonic-galactic.html">Sonic Galactic</a></li>
+        <li><a href="games/sonic-game-land.html">Sonic Game Land</a></li>
+        <li><a href="games/sonic-generations-2d.html">Sonic Generations 2D</a></li>
+        <li><a href="games/sonic-genesis-blast.html">Sonic Genesis Blast</a></li>
+        <li><a href="games/sonic-gt.html">Sonic GT</a></li>
+        <li><a href="games/sonic-horizon.html">Sonic Horizon</a></li>
+        <li><a href="games/sonic-hoshi.html">Sonic Hoshi</a></li>
+        <li><a href="games/sonic-hysteria.html">Sonic Hysteria</a></li>
+        <li><a href="games/sonic-illusion-2d.html">Sonic Illusion (2D)</a></li>
+        <li><a href="games/sonic-illusion-3d.html">Sonic Illusion (3D)</a></li>
+        <li><a href="games/sonic-infinity-engine.html">Sonic Infinity Engine</a></li>
+        <li><a href="games/sonic-infinity-combat.html">Sonic Infinity: Colorful Combat</a></li>
+        <li><a href="games/sonic-islands.html">Sonic Islands</a></li>
+        <li><a href="games/sonic-jam-pc.html">Sonic Jam PC Remake</a></li>
+        <li><a href="games/sonic-journey.html">Sonic Journey</a></li>
+        <li><a href="games/sonic-legends.html">Sonic Legends</a></li>
+        <li><a href="games/sonic-metal-adventure.html">Sonic Metal Adventure</a></li>
+        <li><a href="games/sonic-micromobius.html">Sonic MicroMobius</a></li>
+        <li><a href="games/sonic-momentum.html">Sonic Momentum</a></li>
+        <li><a href="games/sonic-moon-facility.html">Sonic Moon Facility</a></li>
+        <li><a href="games/sonic-neo-genesis.html">Sonic Neo Genesis</a></li>
+        <li><a href="games/sonic-newtrogic-panic.html">Sonic Newtrogic Panic</a></li>
+        <li><a href="games/sonic-ng.html">Sonic NG</a></li>
+        <li><a href="games/sonic-omens.html">Sonic Omens</a></li>
+        <li><a href="games/sonic-other-worlds.html">Sonic Other Worlds</a></li>
+        <li><a href="games/sonic-outbound.html">Sonic Outbound</a></li>
+        <li><a href="games/sonic-overdrive.html">Sonic Overdrive</a></li>
+        <li><a href="games/sonic-overture-95.html">Sonic Overture '95</a></li>
+        <li><a href="games/sonic-oxilary.html">Sonic Oxilary</a></li>
+        <li><a href="games/sonic-p06.html">Sonic P-06 (Project '06)</a></li>
+        <li><a href="games/sonic-pico.html">Sonic Pico</a></li>
+        <li><a href="games/sonic-quantum-collision.html">Sonic Quantum Collision</a></li>
+        <li><a href="games/sonic-r-battle.html">Sonic R Battle</a></li>
+        <li><a href="games/sonic-recharged.html">Sonic Recharged</a></li>
+        <li><a href="games/sonic-rebirth.html">Sonic Rebirth (Sonic 1 Remake)</a></li>
+        <li><a href="games/sonic-relighted.html">Sonic Relighted</a></li>
+        <li><a href="games/sonic-revert.html">Sonic Revert</a></li>
+        <li><a href="games/sonic-riders-x.html">Sonic Riders X</a></li>
+        <li><a href="games/sonic-ring-worlds.html">Sonic Ring Worlds</a></li>
+        <li><a href="games/sonic-srb1-remake.html">Sonic Robo Blast 1 Remake</a></li>
+        <li><a href="games/sonic-srb2.html">Sonic Robo Blast 2 (SRB2)</a></li>
+        <li><a href="games/sonic-roller-enby.html">Sonic Roller Enby</a></li>
+        <li><a href="games/sonic-rpg.html">Sonic RPG Series</a></li>
+        <li><a href="games/sonic-runners-revival.html">Sonic Runners Revival</a></li>
+        <li><a href="games/sonic-rush-3d.html">Sonic Rush 3D</a></li>
+        <li><a href="games/sonic-saw.html">Sonic SAW</a></li>
+        <li><a href="games/sonic-sms-remakes.html">Sonic SMS Remake Series</a></li>
+        <li><a href="games/sonic-smackdown.html">Sonic Smackdown</a></li>
+        <li><a href="games/sonic-speed-course.html">Sonic Speed Course</a></li>
+        <li><a href="games/sonic-storm.html">Sonic STORM</a></li>
+        <li><a href="games/sonic-test-labs.html">Sonic Test Labs</a></li>
+        <li><a href="games/sonic-test-labs-mp.html">Sonic Test Labs (Multiplayer)</a></li>
+
+        <li><a href="games/sonic-transitions.html">Sonic Transitions</a></li>
+        <li><a href="games/sonic-unleashed-pc.html">Sonic Unleashed + (PC Port)</a></li>
+        <li><a href="games/sonic-unleashed-3ds.html">Sonic Unleashed 3DS</a></li>
+        <li><a href="games/sonic-uprising.html">Sonic Uprising</a></li>
+        <li><a href="games/sonic-utopia.html">Sonic Utopia</a></li>
+        <li><a href="games/sonic-vs-darkness.html">Sonic VS Darkness</a></li>
+        <li><a href="games/sonic-worlds.html">Sonic Worlds</a></li>
+        <li><a href="games/sonic-world.html">Sonic World</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      Lucoshi's Video Game Palace Archive Network<br>
+      Last synchronization update: 10/14/2026
+    </footer>
+
+  </main>
+
+  <!-- Live Search Script -->
+  <script>
+    function filterDirectory() {
+      const input = document.getElementById('fangameSearch').value.toLowerCase();
+      const list = document.getElementById('masterFangameList');
+      const items = list.getElementsByTagName('li');
+
+      for (let i = 0; i < items.length; i++) {
+        const text = items[i].textContent || items[i].innerText;
+        if (text.toLowerCase().indexOf(input) > -1) {
+          items[i].classList.remove('hidden');
+        } else {
+          items[i].classList.add('hidden');
+        }
+      }
+    }
+  </script>
+
+  <!-- Secret Vocaloid Fan Portal Easter Egg (Sega x Miku connection) -->
+  <a class="vocaloid-secret-note" href="../vocaloid/fangames/vocaloid-64/index.html" title="Rin and Len need your Help">
+    🎵
+  </a>
+
+</body>
+</html>
